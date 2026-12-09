@@ -23,8 +23,12 @@ function toPlainText(markdown: string): string {
  * consistent format editors use) — scoped to whatever comes after the
  * "## FAQ" / "## Najczęściej zadawane pytania" heading so a bolded first
  * line elsewhere in the article is never mistaken for a question. */
-export function extractFaqPairs(markdown: string): FaqPair[] {
-  if (!markdown) return [];
+export function extractFaqPairs(source: string): FaqPair[] {
+  if (!source) return [];
+  // Text saved from the Django Admin textarea has Windows line endings;
+  // the "**Question?**\nAnswer" match below needs plain \n, or every
+  // FAQ on that page silently disappears (FAQPage JSON-LD included).
+  const markdown = source.replace(/\r\n?/g, "\n");
   const headingMatch = markdown.match(
     /^##\s*(FAQ|Najczęściej zadawane pytania|Frequently Asked Questions|Häufig gestellte Fragen)\s*$/im,
   );
@@ -32,7 +36,8 @@ export function extractFaqPairs(markdown: string): FaqPair[] {
 
   const pairs: FaqPair[] = [];
   for (const block of section.split(/\n\s*\n+/)) {
-    const match = block.trim().match(/^\*\*(.+?)\*\*\n([\s\S]+)$/);
+    // Trailing spaces after the question are a Markdown hard line break.
+    const match = block.trim().match(/^\*\*(.+?)\*\*[ \t]*\n([\s\S]+)$/);
     if (match) {
       pairs.push({ question: toPlainText(match[1]), answer: toPlainText(match[2]) });
     }
