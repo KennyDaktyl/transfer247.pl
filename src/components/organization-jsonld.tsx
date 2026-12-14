@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { absoluteImageUrl } from "@/lib/images";
 import { businessId, siteUrl } from "@/lib/seo";
 import type { ContactInfo, FixedRoute, ShowcasePhoto, Tour } from "@/lib/types";
@@ -16,16 +17,29 @@ function priceRange(items: { price_from: string | null }[]): string | undefined 
   return `${Math.min(...prices)}-${Math.max(...prices)} PLN`;
 }
 
+/** The Google Business Profile on Google Maps: the link Places API returns
+ * (same cached request as the homepage reviews, no extra call), else a
+ * stable Maps URL built from the Place ID. Ties this site to the profile
+ * that carries the reviews, for Google and AI search alike. */
+function googleMapsUrl(fromApi: string | null): string | null {
+  if (fromApi) return fromApi;
+  const placeId = process.env.GOOGLE_PLACE_ID;
+  if (!placeId) return null;
+  return `https://www.google.com/maps/search/?api=1&query=transfer247.pl&query_place_id=${encodeURIComponent(placeId)}`;
+}
+
 export async function OrganizationJsonLd() {
   const url = siteUrl();
-  const [contact, showcasePhotos, routes, tours] = await Promise.all([
+  const [contact, showcasePhotos, routes, tours, google] = await Promise.all([
     apiFetch<ContactInfo>("/api/contact-info/"),
     apiFetch<ShowcasePhoto[]>("/api/showcase-photos/").catch(
       () => [] as ShowcasePhoto[],
     ),
     apiFetch<FixedRoute[]>("/api/fixed-routes/").catch(() => [] as FixedRoute[]),
     apiFetch<Tour[]>("/api/tours/").catch(() => [] as Tour[]),
+    getGoogleReviews(),
   ]);
+  const mapsUrl = googleMapsUrl(google.googleMapsUri);
   const range = priceRange([...routes, ...tours]);
   // A real photo of the car or driver represents the business far better
   // than the code-generated geometric og:image — falls back to that only
@@ -58,6 +72,9 @@ export async function OrganizationJsonLd() {
       ...SERVED_REGIONS.map((name) => ({ "@type": "AdministrativeArea", name })),
     ],
     ...(range ? { priceRange: range } : {}),
+    // Profile links only — never the rating or reviews themselves (Google
+    // ignores self-published review markup and may treat it as spam).
+    ...(mapsUrl ? { hasMap: mapsUrl, sameAs: [mapsUrl] } : {}),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
