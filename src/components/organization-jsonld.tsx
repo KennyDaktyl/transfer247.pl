@@ -22,7 +22,9 @@ function priceRange(items: { price_from: string | null }[]): string | undefined 
  * stable Maps URL built from the Place ID. Ties this site to the profile
  * that carries the reviews, for Google and AI search alike. */
 function googleMapsUrl(fromApi: string | null): string | null {
-  if (fromApi) return fromApi;
+  // Keep only the stable profile id (cid); the API adds a tracking param.
+  const cid = fromApi ? new URL(fromApi).searchParams.get("cid") : null;
+  if (cid) return `https://maps.google.com/?cid=${cid}`;
   const placeId = process.env.GOOGLE_PLACE_ID;
   if (!placeId) return null;
   return `https://www.google.com/maps/search/?api=1&query=transfer247.pl&query_place_id=${encodeURIComponent(placeId)}`;
