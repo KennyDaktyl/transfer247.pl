@@ -206,6 +206,19 @@
     "searchClear": "Clear",
     "searchNoResults": "No posts match your search."
   },
+  "Reviews": {
+    "heading": "Google reviews from our passengers",
+    "starsLabel": "Rated {rating} out of 5",
+    "basedOn": "based on {count, plural, one {# Google review} other {# Google reviews}}",
+    "seeAll": "All reviews on Google",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "viewOnMaps": "View on Google Maps",
+    "report": "Report",
+    "selectionNote": "We show selected 5★ reviews, in Google's order of relevance.",
+    "source": "Reviews from",
+    "writeReview": "Write a review"
+  },
   "About": {
     "heading": "About transfer247.pl",
     "airportLink": "Official Kraków Balice Airport website"

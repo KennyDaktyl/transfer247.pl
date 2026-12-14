@@ -206,6 +206,19 @@
     "searchClear": "Wyczyść",
     "searchNoResults": "Brak wpisów pasujących do wyszukiwania."
   },
+  "Reviews": {
+    "heading": "Opinie klientów z Google",
+    "starsLabel": "Ocena {rating} na 5",
+    "basedOn": "na podstawie {count} opinii w Google",
+    "seeAll": "Wszystkie opinie w Google",
+    "showMore": "Pokaż więcej",
+    "showLess": "Pokaż mniej",
+    "viewOnMaps": "Zobacz w Google Maps",
+    "report": "Zgłoś",
+    "selectionNote": "Pokazujemy wybrane opinie z oceną 5★, w kolejności trafności według Google.",
+    "source": "Opinie pochodzą z",
+    "writeReview": "Wystaw opinię"
+  },
   "About": {
     "heading": "O transfer247.pl",
     "airportLink": "Oficjalna strona lotniska Kraków-Balice"

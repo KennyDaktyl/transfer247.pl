@@ -206,6 +206,19 @@
     "searchClear": "Zurücksetzen",
     "searchNoResults": "Keine passenden Artikel gefunden."
   },
+  "Reviews": {
+    "heading": "Google-Bewertungen unserer Fahrgäste",
+    "starsLabel": "Bewertung {rating} von 5",
+    "basedOn": "basierend auf {count, plural, one {# Google-Bewertung} other {# Google-Bewertungen}}",
+    "seeAll": "Alle Bewertungen bei Google",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "viewOnMaps": "Auf Google Maps ansehen",
+    "report": "Melden",
+    "selectionNote": "Wir zeigen ausgewählte 5★-Bewertungen, in der Relevanz-Reihenfolge von Google.",
+    "source": "Bewertungen von",
+    "writeReview": "Bewertung schreiben"
+  },
   "About": {
     "heading": "Über transfer247.pl",
     "airportLink": "Offizielle Website Flughafen Krakau-Balice"

@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/about-section";
 import { AirportRoutesSection } from "@/components/airport-routes-section";
 import { FixedRoutesSection } from "@/components/fixed-routes-section";
 import { FleetTeaserSection } from "@/components/fleet-teaser-section";
+import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { HeroSection } from "@/components/hero-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -41,6 +42,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <FixedRoutesSection />
         <ToursSection />
         <FleetTeaserSection />
+        <GoogleReviewsSection />
         <AboutSection />
       </main>
       <SiteFooter />
