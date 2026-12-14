@@ -18,6 +18,9 @@ const SERVED_PLACES = [
   "Kraków", "Balice", "Wieliczka", "Skawina", "Niepołomice", "Zakopane", "Katowice", "Energylandia",
 ];
 
+/** Cities reached by the long-distance routes from Kraków-Balice airport. */
+const LONG_DISTANCE_PLACES = ["Warszawa (Warsaw)", "Wrocław", "Rzeszów"];
+
 /** How many FAQ entries the short /llms.txt carries; /llms-full.txt has
  * every FAQ inside each route's and trip's own section. */
 const SHORT_FAQ_LIMIT = 10;
@@ -265,7 +268,7 @@ export async function buildLlmsText(variant: "short" | "full"): Promise<string> 
     "- Private ride, never shared with other passengers. The same driver who answers the phone picks you up.",
     `- Child seats on request.${data.bikesLocales ? ` Bike transport: ${canonicalUrl("/przewoz-rowerow", data.bikesLocales)}` : ""}`,
     "- Payment: card in the car (Visa, Mastercard, contactless), BLIK, cash, or online. VAT invoice on request.",
-    `- Service area: ${SERVED_PLACES.join(", ")} and the rest of Małopolska and Silesia.`,
+    `- Service area: ${SERVED_PLACES.join(", ")} and the rest of Małopolska and Silesia; also long-distance transfers from Kraków-Balice airport to ${LONG_DISTANCE_PLACES.join(", ")}.`,
     "",
   );
 

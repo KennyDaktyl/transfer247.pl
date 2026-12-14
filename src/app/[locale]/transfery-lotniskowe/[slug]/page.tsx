@@ -110,6 +110,9 @@ export default async function AirportRouteDetailPage({
   // fallback that Service would otherwise have no image at all.
   const jsonLdImage = route.photos[0]?.image ?? route.vehicle_prices[0]?.vehicle_cover_image ?? null;
   const faqs = extractFaqPairs(body);
+  // The route's own destination (e.g. Warszawa) on top of the home area.
+  const destination = route.default_dropoff?.label?.trim();
+  const areaServed = destination && !SERVED_PLACES.includes(destination) ? [...SERVED_PLACES, destination] : SERVED_PLACES;
   const breadcrumbItems = [
     { label: tCrumbs("home"), href: "/" },
     { label: tNav("airportRoutes"), href: "/transfery-lotniskowe" },
@@ -123,7 +126,7 @@ export default async function AirportRouteDetailPage({
       <ServiceJsonLd
         name={h1}
         description={description}
-        areaServed={SERVED_PLACES}
+        areaServed={areaServed}
         priceFrom={route.price_from ? Number(route.price_from) : undefined}
         url={`/${locale}/transfery-lotniskowe/${slug}`}
         image={jsonLdImage ? absoluteImageUrl(jsonLdImage) : undefined}
