@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import { localizeDuration } from "@/lib/duration";
 import { extractFaqPairs, type FaqPair } from "@/lib/faq";
 import { buildAlternates, siteUrl, translatedLocales } from "@/lib/seo";
 import { fillPriceTokens } from "@/lib/seo-copy";
@@ -119,10 +120,8 @@ function priceFrom(item: { price_from: string | null; price_from_eur: string | n
 }
 
 /** "~1 h 30 min" -> "about 1 h 30 min", "do 6 h" -> "up to 6 h". */
-function duration(value: string, kind: "ride" | "trip"): string {
-  const clean = oneLine(value).replace(/^~\s*/, "").replace(/^do\s+/i, "");
-  if (!clean) return "";
-  return kind === "ride" ? `about ${clean}` : `up to ${clean}`;
+function duration(value: string): string {
+  return localizeDuration(oneLine(value), "en").replace(/^~\s*/, "about ");
 }
 
 function localized(obj: object, field: string, locale: AppLocale): string {
@@ -135,7 +134,6 @@ function toItem(
   obj: FixedRoute | Tour,
   path: string,
   available: readonly AppLocale[],
-  kind: "ride" | "trip",
   catalog: Catalog,
 ): Item {
   const locale = pickLocale(available);
@@ -148,7 +146,7 @@ function toItem(
     url: canonicalUrl(path, available),
     locale,
     price: priceFrom(obj),
-    duration: duration(obj.duration, kind),
+    duration: duration(obj.duration),
     summary,
     body,
     faqs: extractFaqPairs(body),
@@ -158,12 +156,12 @@ function toItem(
 function buildItems(data: LlmsData) {
   const catalog: Catalog = { routes: data.routes, tours: data.tours };
   const route = (r: FixedRoute, section: string) =>
-    toItem(r, `/${section}/${r.slug}`, translatedLocales(r, ["h1", "body"]), "ride", catalog);
+    toItem(r, `/${section}/${r.slug}`, translatedLocales(r, ["h1", "body"]), catalog);
   return {
     airport: data.routes.filter((r) => r.category === "LOTNISKO").map((r) => route(r, "transfery-lotniskowe")),
     transfers: data.routes.filter((r) => r.category === "TRANSFER").map((r) => route(r, "transfery")),
     tours: data.tours.map((t) =>
-      toItem(t, `/wycieczki/${t.slug}`, translatedLocales(t, ["title", "body"]), "trip", catalog),
+      toItem(t, `/wycieczki/${t.slug}`, translatedLocales(t, ["title", "body"]), catalog),
     ),
   };
 }

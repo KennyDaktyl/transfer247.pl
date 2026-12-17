@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api";
+import { localizeDuration } from "@/lib/duration";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localize";
 import { TourCardImage } from "@/components/tour-card-image";
@@ -40,7 +41,7 @@ export async function ToursSection() {
             >
               <TourCardImage tour={tour} alt={localize(tour, "h1", locale) || localize(tour, "title", locale)} />
               <div className="p-6">
-                <div className="text-secondary text-[13px] font-medium">{tour.duration}</div>
+                <div className="text-secondary text-[13px] font-medium">{localizeDuration(tour.duration, locale)}</div>
                 <h3 className="font-heading mt-1 text-[20px] font-semibold text-text">
                   {localize(tour, "title", locale)}
                 </h3>

@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { apiFetch } from "@/lib/api";
+import { localizeDuration } from "@/lib/duration";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localize";
 import type { FixedRoute } from "@/lib/types";
@@ -46,7 +47,7 @@ function RouteGrid({
           href={`/transfery/${route.slug}`}
           className="border-border bg-surface block rounded-[16px] border p-6 transition-shadow hover:shadow-md"
         >
-          <div className="text-[13px] font-medium text-muted">{route.duration}</div>
+          <div className="text-[13px] font-medium text-muted">{localizeDuration(route.duration, appLocale)}</div>
           <h3 className="font-heading mt-1 text-[19px] font-semibold text-text">
             {localize(route, "name", appLocale)}
           </h3>

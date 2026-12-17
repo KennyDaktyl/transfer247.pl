@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api";
+import { localizeDuration } from "@/lib/duration";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localize";
 import type { FixedRoute } from "@/lib/types";
@@ -71,7 +72,7 @@ export async function AirportRoutesSection() {
               aria-label={localize(route, "h1", locale) || localize(route, "name", locale)}
               className="border-border bg-surface block rounded-[16px] border p-6 transition-shadow hover:shadow-md"
             >
-              <div className="text-[13px] font-medium text-muted">{route.duration}</div>
+              <div className="text-[13px] font-medium text-muted">{localizeDuration(route.duration, locale)}</div>
               <h3 className="font-heading mt-1 text-[19px] font-semibold text-text">
                 {localize(route, "name", locale)}
               </h3>

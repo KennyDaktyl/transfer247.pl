@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { apiFetch } from "@/lib/api";
+import { localizeDuration } from "@/lib/duration";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localize";
 import { TourCardImage } from "@/components/tour-card-image";
@@ -60,7 +61,7 @@ export default async function ToursIndexPage({ params }: { params: Promise<{ loc
                   eager={index < 2}
                 />
                 <div className="p-6">
-                  <div className="text-secondary text-[13px] font-medium">{tour.duration}</div>
+                  <div className="text-secondary text-[13px] font-medium">{localizeDuration(tour.duration, appLocale)}</div>
                   <h2 className="font-heading mt-1 text-[20px] font-semibold text-text">
                     {localize(tour, "title", appLocale)}
                   </h2>

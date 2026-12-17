@@ -14,6 +14,7 @@ import { ServiceJsonLd } from "@/components/service-jsonld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { apiFetch } from "@/lib/api";
+import { localizeDuration } from "@/lib/duration";
 import { extractFaqPairs } from "@/lib/faq";
 import { formatPrice } from "@/lib/format";
 import { absoluteImageUrl } from "@/lib/images";
@@ -148,7 +149,7 @@ export default async function AirportRouteDetailPage({
 
           <div className="border-border bg-surface mt-6 rounded-[16px] border p-6">
             <div className="flex items-center justify-between gap-4">
-              <div className="text-[14px] text-muted">{route.duration}</div>
+              <div className="text-[14px] text-muted">{localizeDuration(route.duration, appLocale)}</div>
               {route.vehicle_prices.length > 0 ? (
                 <div className="font-label text-[11px] font-semibold tracking-wide text-muted uppercase">
                   {t("priceTableHeading")}
