@@ -112,6 +112,14 @@ button:disabled {
   color: var(--color-muted);
 }
 
+/* Comparison tables scroll sideways instead of widening the page on phones. */
+@media (max-width: 640px) {
+  .prose-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .prose-content blockquote {
   border-left: 3px solid var(--color-primary);
   padding-left: 1em;
