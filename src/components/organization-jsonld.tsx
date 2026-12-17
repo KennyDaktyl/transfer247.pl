@@ -30,6 +30,9 @@ function googleMapsUrl(fromApi: string | null): string | null {
   return `https://www.google.com/maps/search/?api=1&query=transfer247.pl&query_place_id=${encodeURIComponent(placeId)}`;
 }
 
+/** The company's own profiles elsewhere — add a new one here. */
+const PROFILES = ["https://www.facebook.com/profile.php?id=61593376715840"];
+
 export async function OrganizationJsonLd() {
   const url = siteUrl();
   const [contact, showcasePhotos, routes, tours, google] = await Promise.all([
@@ -76,7 +79,8 @@ export async function OrganizationJsonLd() {
     ...(range ? { priceRange: range } : {}),
     // Profile links only — never the rating or reviews themselves (Google
     // ignores self-published review markup and may treat it as spam).
-    ...(mapsUrl ? { hasMap: mapsUrl, sameAs: [mapsUrl] } : {}),
+    ...(mapsUrl ? { hasMap: mapsUrl } : {}),
+    sameAs: [...(mapsUrl ? [mapsUrl] : []), ...PROFILES],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
