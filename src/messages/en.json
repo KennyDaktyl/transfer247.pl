@@ -1,4 +1,9 @@
 {
+  "DaysOff": {
+    "title": "Important! We are closed",
+    "body": "We are not working on these days and cannot take bookings for them. All other dates can be booked as usual.",
+    "dateError": "We are closed on this date. Please choose another day."
+  },
   "Metadata": {
     "title": "Krakow & Katowice Airport Transfer 24/7 | Transfer247",
     "description": "Private transfer to and from Krakow Balice and Katowice Pyrzowice airports. Van for up to 6, fixed price, flight tracking 24/7. Book online."

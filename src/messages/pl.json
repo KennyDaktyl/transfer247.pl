@@ -1,4 +1,9 @@
 {
+  "DaysOff": {
+    "title": "Ważne! Nie pracujemy",
+    "body": "W tych dniach nie pracujemy i nie przyjmujemy rezerwacji. Inne terminy możesz rezerwować jak zwykle.",
+    "dateError": "W tym dniu nie pracujemy. Wybierz prosimy inną datę."
+  },
   "Metadata": {
     "title": "Transfer lotnisko Kraków Balice, Katowice 24/7 | Transfer247",
     "description": "Prywatny transfer z i na lotnisko Kraków Balice oraz Katowice Pyrzowice. Bus do 6 osób, stała cena, śledzenie lotu, 24/7. Zarezerwuj online."

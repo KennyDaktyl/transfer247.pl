@@ -17,6 +17,7 @@ import type { RouteEstimate, RoutePoint, VehiclePrice } from "@/lib/types";
 import { useToasts } from "@/lib/use-toasts";
 
 import { AddressSearchField } from "./address-search-field";
+import { DaysOffNotice, isDayOff, useDaysOff } from "./days-off";
 import { PhoneVerifyStep } from "./phone-verify-step";
 import { ToastStack } from "./toast";
 
@@ -54,6 +55,8 @@ export function CatalogBookingForm({
   // would carry route A's start/end into route B's form.
   const FORM_STORAGE_KEY = `${FORM_STORAGE_PREFIX}:${kind}:${catalogSlug}`;
   const t = useTranslations("CatalogBooking");
+  const tDaysOff = useTranslations("DaysOff");
+  const daysOff = useDaysOff();
   const locale = useLocale() as AppLocale;
   const { toasts, pushToast, dismissToast } = useToasts();
 
@@ -312,7 +315,8 @@ export function CatalogBookingForm({
     if (status === "success") window.scrollTo({ top: 0, behavior: "smooth" });
   }, [status]);
 
-  const canSubmit = vehicleId != null && date && time && pickupText && dropoffText && customerName;
+  const dayOff = isDayOff(daysOff, date);
+  const canSubmit = vehicleId != null && date && !dayOff && time && pickupText && dropoffText && customerName;
   const visibleChildSeatAges = childSeatAges.slice(0, passengers);
 
   function addChildSeat() {
@@ -429,6 +433,8 @@ export function CatalogBookingForm({
   }
 
   return (
+    <>
+    <DaysOffNotice periods={daysOff} />
     <div className="border-border bg-surface mt-6 rounded-[16px] border p-6">
       <h2 className="font-heading text-[19px] font-semibold text-text">{t("title")}</h2>
 
@@ -548,7 +554,7 @@ export function CatalogBookingForm({
               }}
               onBlur={() => markTouched("date")}
               className={`bg-bg text-text focus:border-primary rounded-lg border px-3 py-[11px] text-[14.5px] outline-none ${
-                (touched.date || attemptedSubmit) && !date ? "border-red-500" : date ? "border-green-500" : "border-border"
+                dayOff || ((touched.date || attemptedSubmit) && !date) ? "border-red-500" : date ? "border-green-500" : "border-border"
               }`}
             />
           </div>
@@ -568,6 +574,8 @@ export function CatalogBookingForm({
             />
           </div>
         </div>
+
+        {dayOff && <p className="text-[13.5px] font-semibold text-red-600">{tDaysOff("dateError")}</p>}
 
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
@@ -812,7 +820,7 @@ export function CatalogBookingForm({
           {status === "submitting" ? t("submitting") : t("submit")}
         </button>
         {attemptedSubmit && !canSubmit && (
-          <p className="text-center text-[12.5px] font-semibold text-red-600">{t("missingFields")}</p>
+          <p className="text-center text-[12.5px] font-semibold text-red-600">{dayOff ? tDaysOff("dateError") : t("missingFields")}</p>
         )}
 
         {status === "error" && <p className="text-center text-xs font-semibold text-red-600">{serverError ?? t("error")}</p>}
@@ -832,5 +840,6 @@ export function CatalogBookingForm({
         slides={lightboxSlides}
       />
     </div>
+    </>
   );
 }
