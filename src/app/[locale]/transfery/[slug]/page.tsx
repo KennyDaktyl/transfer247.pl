@@ -10,6 +10,8 @@ import { CatalogBookingForm } from "@/components/catalog-booking-form";
 import { FaqJsonLd } from "@/components/faq-jsonld";
 import { MarkdownContent } from "@/components/markdown-content";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { ReturnTripBox } from "@/components/return-trip-box";
+import { RouteGroupLinks } from "@/components/route-group-links";
 import { ServiceJsonLd } from "@/components/service-jsonld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -22,6 +24,7 @@ import { localize, localizeOwn } from "@/lib/localize";
 import { pageMetadata, translatedLocales } from "@/lib/seo";
 import { fillPriceTokens, routeSeoFallback } from "@/lib/seo-copy";
 import { getAllTours, getPriceCatalog } from "@/lib/catalog";
+import { getRouteGroups, groupHref, hasGroupPage, inSentence } from "@/lib/route-groups";
 import type { FixedRoute } from "@/lib/types";
 
 const SERVED_PLACES = ["Kraków", "Balice", "Wieliczka", "Skawina", "Niepołomice", "Zakopane", "Katowice"];
@@ -102,7 +105,13 @@ export default async function RouteDetailPage({
   const h1 = fill(localize(route, "h1", appLocale) || localize(route, "name", appLocale));
   const body = fill(localize(route, "body", appLocale));
   const description = fill(localize(route, "seo_description", appLocale)) || body.slice(0, 200);
-  const otherRoutes = allRoutes.filter((r) => r.category === "TRANSFER" && r.slug !== route.slug);
+  // A one-way transfer can still belong to an airport route group
+  // (dworzec-balice → "Z Krakowa"): then it gets the group's crumbs,
+  // back link and "other routes" like the airport routes do.
+  const groups = route.origin ? await getRouteGroups(allRoutes) : [];
+  const group = groups.find((g) => g.origin.slug === route.origin) ?? null;
+  const groupPage = group && hasGroupPage(group) ? group : null;
+  const reverseRoute = route.reverse_slug ? allRoutes.find((r) => r.slug === route.reverse_slug) : undefined;
   const galleryPhotos = route.photos.map((photo) => ({
     src: absoluteImageUrl(photo.image),
     thumbnailSrc: absoluteImageUrl(photo.thumbnail || photo.image),
@@ -114,11 +123,24 @@ export default async function RouteDetailPage({
   // serves it.
   const jsonLdImage = route.photos[0]?.image ?? route.vehicle_prices[0]?.vehicle_cover_image ?? null;
   const faqs = extractFaqPairs(body);
-  const breadcrumbItems = [
-    { label: tCrumbs("home"), href: "/" },
-    { label: tNav("transferRoutes"), href: "/transfery" },
-    { label: h1 },
-  ];
+  const breadcrumbItems = groupPage
+    ? [
+        { label: tCrumbs("home"), href: "/" },
+        { label: tNav("airportRoutes"), href: "/transfery-lotniskowe" },
+        { label: localize(groupPage.origin, "name", appLocale), href: groupHref(groupPage) },
+        { label: h1 },
+      ]
+    : [
+        { label: tCrumbs("home"), href: "/" },
+        { label: tNav("transferRoutes"), href: "/transfery" },
+        { label: h1 },
+      ];
+  const backHref = group ? groupHref(group) : "/transfery";
+  const backLabel = group ? t("backToGroup", { group: inSentence(localize(group.origin, "name", appLocale)) }) : t("backToIndex");
+  const ownPlaces = [
+    route.direction === "TO_AIRPORT" ? route.default_pickup?.label?.trim() : undefined,
+  ].filter((place): place is string => !!place && !SERVED_PLACES.includes(place));
+  const areaServed = [...SERVED_PLACES, ...new Set(ownPlaces)];
 
   return (
     <>
@@ -127,7 +149,7 @@ export default async function RouteDetailPage({
       <ServiceJsonLd
         name={h1}
         description={description}
-        areaServed={SERVED_PLACES}
+        areaServed={areaServed}
         priceFrom={route.price_from ? Number(route.price_from) : undefined}
         url={`/${locale}/transfery/${slug}`}
         image={jsonLdImage ? absoluteImageUrl(jsonLdImage) : undefined}
@@ -140,8 +162,8 @@ export default async function RouteDetailPage({
         <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20">
           <Breadcrumbs items={breadcrumbItems} />
 
-          <Link href="/transfery" className="text-primary mt-3 inline-block text-[13px] font-medium">
-            ← {t("backToIndex")}
+          <Link href={backHref} className="text-primary mt-3 inline-block text-[13px] font-medium">
+            ← {backLabel}
           </Link>
 
           <h1 className="font-heading mt-4 text-[32px] leading-[1.1] font-semibold text-text sm:text-[42px]">
@@ -180,6 +202,8 @@ export default async function RouteDetailPage({
             <p className="mt-3 text-[12px] text-muted">{t("vatNote")}</p>
           </div>
 
+          {reverseRoute ? <ReturnTripBox route={reverseRoute} appLocale={appLocale} /> : null}
+
           {route.vehicle_prices.length > 0 ? (
             <CatalogBookingForm
               kind="route"
@@ -208,25 +232,34 @@ export default async function RouteDetailPage({
             </div>
           ) : null}
 
-          {otherRoutes.length > 0 ? (
-            <div className="border-border mt-14 border-t pt-10">
-              <h2 className="font-heading mb-4 text-[18px] font-semibold text-text">{t("otherRoutes")}</h2>
-              <div className="flex flex-wrap gap-2">
-                {otherRoutes.map((r) => (
-                  <Link
-                    key={r.slug}
-                    href={`/transfery/${r.slug}`}
-                    className="border-border rounded-[999px] border px-4 py-2 text-[13.5px] text-muted transition-colors hover:border-primary hover:text-text"
-                  >
-                    {localize(r, "name", appLocale)}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : null}
+          {group ? (
+            <RouteGroupLinks route={route} groups={groups} allRoutes={allRoutes} appLocale={appLocale} />
+          ) : (
+            <OtherTransfers routes={allRoutes.filter((r) => r.category === "TRANSFER" && r.slug !== route.slug)} appLocale={appLocale} title={t("otherRoutes")} />
+          )}
         </div>
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+function OtherTransfers({ routes, appLocale, title }: { routes: FixedRoute[]; appLocale: AppLocale; title: string }) {
+  if (routes.length === 0) return null;
+  return (
+    <div className="border-border mt-14 border-t pt-10">
+      <h2 className="font-heading mb-4 text-[18px] font-semibold text-text">{title}</h2>
+      <div className="flex flex-wrap gap-2">
+        {routes.map((r) => (
+          <Link
+            key={r.slug}
+            href={`/transfery/${r.slug}`}
+            className="border-border rounded-[999px] border px-4 py-2 text-[13.5px] text-muted transition-colors hover:border-primary hover:text-text"
+          >
+            {localize(r, "name", appLocale)}
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }
