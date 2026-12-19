@@ -173,7 +173,13 @@
     "backToIndex": "Alle Strecken",
     "otherRoutes": "Weitere Strecken",
     "bookThisRoute": "Diese Strecke buchen",
-    "vatNote": "Alle Preise inkl. MwSt. (23%)."
+    "vatNote": "Alle Preise inkl. MwSt. (23%).",
+    "backToGroup": "Alle Strecken {group}",
+    "returnTrip": "Rückfahrt",
+    "returnTripLead": "Zurück? Buchen Sie die Gegenrichtung",
+    "otherGroups": "Weitere Kategorien",
+    "otherAirportRoutes": "Weitere Strecken",
+    "alsoToAirports": "Zu den Flughäfen Krakau und Kattowitz auch ab:"
   },
   "Tours": {
     "heading": "Ausflüge ab Krakau mit wartendem Fahrer",
@@ -302,7 +308,7 @@
     },
     "airport": {
       "title": "Flughafentransfer Krakau & Kattowitz zum Festpreis",
-      "description": "Transfer ab Flughafen Krakau und Kattowitz nach Krakau, Zakopane, Kattowitz sowie Warschau, Breslau und Rzeszów. Ab {price}, Van bis 6 Personen, 24/7."
+      "description": "Transfers zu und von den Flughäfen Krakau und Kattowitz: ab Krakau, Kattowitz, Zakopane, Warschau, Breslau und Rzeszów. Ab {price}, Van bis 6 Personen, 24/7."
     },
     "transfers": {
       "title": "Private Einwegtransfers Krakau & Umgebung | Transfer247",

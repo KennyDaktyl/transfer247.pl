@@ -173,7 +173,13 @@
     "backToIndex": "Wszystkie trasy",
     "otherRoutes": "Inne trasy",
     "bookThisRoute": "Zarezerwuj tę trasę",
-    "vatNote": "Wszystkie ceny zawierają VAT (23%)."
+    "vatNote": "Wszystkie ceny zawierają VAT (23%).",
+    "backToGroup": "Wszystkie trasy {group}",
+    "returnTrip": "Trasa powrotna",
+    "returnTripLead": "Wracasz? Zarezerwuj kurs w drugą stronę",
+    "otherGroups": "Inne kategorie",
+    "otherAirportRoutes": "Pozostałe trasy",
+    "alsoToAirports": "Na lotniska Balice i Pyrzowice także z:"
   },
   "Tours": {
     "heading": "Wycieczki z Krakowa z kierowcą",
@@ -302,7 +308,7 @@
     },
     "airport": {
       "title": "Transfery lotniskowe Kraków Balice i Katowice | Transfer247",
-      "description": "Transfer z lotnisk Balice i Pyrzowice do Krakowa, Zakopanego i Katowic, a z Balic także do Warszawy, Wrocławia i Rzeszowa. Od {price}, bus do 6 osób, 24/7."
+      "description": "Transfery z i na lotnisko Kraków-Balice i Katowice-Pyrzowice: z Krakowa, Katowic, Zakopanego, Warszawy, Wrocławia i Rzeszowa. Od {price}, bus do 6 osób, 24/7."
     },
     "transfers": {
       "title": "Transfery w jedną stronę – Kraków i okolice | Transfer247",

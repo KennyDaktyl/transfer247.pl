@@ -95,6 +95,47 @@ export type FixedRoute = {
   order: number;
   default_pickup: RoutePoint | null;
   default_dropoff: RoutePoint | null;
+  /** Slug of the route's group by starting city (e.g. "z-krakowa"), or null. */
+  origin?: string | null;
+  direction?: RouteDirection | "";
+  /** Slug of the same ride in the opposite direction, or null. */
+  reverse_slug?: string | null;
+};
+
+export type RouteDirection = "FROM_AIRPORT" | "TO_AIRPORT";
+
+/** A group of routes by the city the customer starts from — "Z Krakowa"
+ * (Kraków and Balice airport), "Z Katowic" (Katowice and Pyrzowice)... Its
+ * page, /transfery-lotniskowe/<slug>, exists once it has two routes and its
+ * own copy (hasGroupPage in lib/route-groups.ts). */
+export type RouteOrigin = {
+  slug: string;
+  order: number;
+  name_pl: string;
+  name_en: string;
+  name_de: string;
+  from_heading_pl: string;
+  from_heading_en: string;
+  from_heading_de: string;
+  to_heading_pl: string;
+  to_heading_en: string;
+  to_heading_de: string;
+  h1_pl: string;
+  h1_en: string;
+  h1_de: string;
+  lead_pl: string;
+  lead_en: string;
+  lead_de: string;
+  body_pl: string;
+  body_en: string;
+  body_de: string;
+  seo_title_pl: string;
+  seo_title_en: string;
+  seo_title_de: string;
+  seo_description_pl: string;
+  seo_description_en: string;
+  seo_description_de: string;
+  updated_at?: string | null;
 };
 
 export type TourPhoto = {

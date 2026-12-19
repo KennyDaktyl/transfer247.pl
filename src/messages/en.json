@@ -173,7 +173,13 @@
     "backToIndex": "All routes",
     "otherRoutes": "Other routes",
     "bookThisRoute": "Book this route",
-    "vatNote": "All prices include VAT (23%)."
+    "vatNote": "All prices include VAT (23%).",
+    "backToGroup": "All routes {group}",
+    "returnTrip": "Return trip",
+    "returnTripLead": "Coming back? Book the opposite direction",
+    "otherGroups": "Other categories",
+    "otherAirportRoutes": "Other routes",
+    "alsoToAirports": "To Krakow and Katowice airports also from:"
   },
   "Tours": {
     "heading": "Tours from Kraków with a Waiting Driver",
@@ -302,7 +308,7 @@
     },
     "airport": {
       "title": "Krakow & Katowice Airport Transfers | Transfer247",
-      "description": "Airport transfers from Krakow and Katowice to Krakow, Zakopane and Katowice, plus Krakow Airport to Warsaw, Wroclaw and Rzeszow. From {price}, van for up to 6, 24/7."
+      "description": "Transfers to and from Krakow and Katowice airports: from Krakow, Katowice, Zakopane, Warsaw, Wroclaw and Rzeszow. From {price}, van for up to 6, 24/7."
     },
     "transfers": {
       "title": "One-Way Private Transfers in Krakow & Area | Transfer247",
