@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 
-type NavDropdownItem = { href: string; label: string };
+type NavDropdownItem = { href: string; label: string; dividerBefore?: boolean };
 
 export function NavDropdown({
   label,
@@ -68,14 +68,16 @@ export function NavDropdown({
           </Link>
           <div className="border-border my-1 border-t" />
           {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-[8px] px-3 py-2 text-[14px] text-text transition-colors hover:bg-bg"
-            >
-              {item.label}
-            </Link>
+            <div key={item.href}>
+              {item.dividerBefore ? <div className="border-border my-1 border-t" /> : null}
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-[8px] px-3 py-2 text-[14px] text-text transition-colors hover:bg-bg"
+              >
+                {item.label}
+              </Link>
+            </div>
           ))}
         </div>
       ) : null}

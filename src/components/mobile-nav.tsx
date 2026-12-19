@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { LogoutButton } from "./logout-button";
 
-type NavItem = { href: string; label: string };
+type NavItem = { href: string; label: string; dividerBefore?: boolean };
 
 function CollapsibleGroup({ label, indexHref, items, onNavigate }: {
   label: string;
@@ -51,7 +51,7 @@ function CollapsibleGroup({ label, indexHref, items, onNavigate }: {
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className="rounded-md px-2 py-2 text-[14px] text-muted transition-colors hover:bg-bg hover:text-text"
+              className={`rounded-md px-2 py-2 text-[14px] text-muted transition-colors hover:bg-bg hover:text-text ${item.dividerBefore ? "border-border mt-1 rounded-t-none border-t pt-3" : ""}`}
             >
               {item.label}
             </Link>

@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { apiFetch } from "@/lib/api";
 import { TrackedContactLink } from "@/components/tracked-contact-link";
 import { localize } from "@/lib/localize";
+import { airportNavItems, getRouteGroups } from "@/lib/route-groups";
 import type { ContactInfo, FixedRoute, Tour } from "@/lib/types";
 import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -21,9 +22,7 @@ export async function SiteHeader() {
     apiFetch<ContactInfo>("/api/contact-info/"),
   ]);
 
-  const airportRouteItems = routes
-    .filter((r) => r.category === "LOTNISKO")
-    .map((r) => ({ href: `/transfery-lotniskowe/${r.slug}`, label: localize(r, "name", locale) }));
+  const airportRouteItems = airportNavItems(await getRouteGroups(routes), routes, (obj) => localize(obj, "name", locale));
   const transferRouteItems = routes
     .filter((r) => r.category === "TRANSFER")
     .map((r) => ({ href: `/transfery/${r.slug}`, label: localize(r, "name", locale) }));
