@@ -58,28 +58,20 @@ export function groupHref(group: RouteGroup): string {
     : `/transfery-lotniskowe#${group.origin.slug}`;
 }
 
-/** The "Airport transfers" menu: the first group's two headline routes
- * (from and to its airport), then one link per group instead of every
- * route — 20-odd routes are too many for a dropdown. With no groups (or
- * the backend down) it falls back to the flat list of airport routes. */
+/** The "Airport transfers" menu: one link per group ("From Kraków",
+ * "From Katowice", …) instead of every route — 20-odd routes are too many
+ * for a dropdown. With no groups (or the backend down) it falls back to
+ * the flat list of airport routes. */
 export function airportNavItems(
   groups: RouteGroup[],
   routes: FixedRoute[],
   label: (obj: FixedRoute | RouteOrigin) => string,
-): { href: string; label: string; dividerBefore?: boolean }[] {
+): { href: string; label: string }[] {
   const listed = groups.filter((group) => group.routes.length > 0);
   if (listed.length === 0) {
     return routes.filter((r) => r.category === "LOTNISKO").map((r) => ({ href: routeHref(r), label: label(r) }));
   }
-  const headline = [listed[0].fromAirport[0], listed[0].toAirport[0]].filter((r): r is FixedRoute => !!r);
-  return [
-    ...headline.map((r) => ({ href: routeHref(r), label: label(r) })),
-    ...listed.map((group, index) => ({
-      href: groupHref(group),
-      label: label(group.origin),
-      dividerBefore: index === 0 && headline.length > 0,
-    })),
-  ];
+  return listed.map((group) => ({ href: groupHref(group), label: label(group.origin) }));
 }
 
 /** Everything a page needs about the groups, fetched once. */
