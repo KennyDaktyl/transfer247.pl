@@ -1,6 +1,7 @@
 import { apiFetch } from "@/lib/api";
 import { localizeDuration } from "@/lib/duration";
 import { extractFaqPairs, type FaqPair } from "@/lib/faq";
+import { getRouteGroups, hasGroupPage } from "@/lib/route-groups";
 import { buildAlternates, siteUrl, translatedLocales } from "@/lib/seo";
 import { fillPriceTokens } from "@/lib/seo-copy";
 import type { AppLocale } from "@/i18n/routing";
@@ -19,7 +20,7 @@ const SERVED_PLACES = [
   "Kraków", "Balice", "Wieliczka", "Skawina", "Niepołomice", "Zakopane", "Katowice", "Energylandia",
 ];
 
-/** Cities reached by the long-distance routes from Kraków-Balice airport. */
+/** Cities linked by the long-distance routes with both airports (Kraków-Balice, Katowice-Pyrzowice). */
 const LONG_DISTANCE_PLACES = ["Warszawa (Warsaw)", "Wrocław", "Rzeszów"];
 
 /** How many FAQ entries the short /llms.txt carries; /llms-full.txt has
@@ -200,6 +201,14 @@ export async function buildLlmsText(variant: "short" | "full"): Promise<string> 
   const data = await loadData();
   const { airport, transfers, tours } = buildItems(data);
   const { contact, vehicles } = data;
+  // Group pages ("From Kraków", "From Katowice", …): every route of one
+  // starting city, both ways, on one page.
+  const groupLines = (await getRouteGroups(data.routes)).filter(hasGroupPage).map(({ origin }) => {
+    const available = translatedLocales(origin, ["h1", "body"]);
+    const locale = pickLocale(available);
+    const lead = oneLine(localized(origin, "lead", locale));
+    return `- [${oneLine(localized(origin, "name", locale))}](${canonicalUrl(`/transfery-lotniskowe/${origin.slug}`, available)})${lead ? `: ${lead}` : ""}`;
+  });
   const full = variant === "full";
 
   const maxSeats = Math.max(0, ...vehicles.map((vehicle) => vehicle.seats));
@@ -246,6 +255,9 @@ export async function buildLlmsText(variant: "short" | "full"): Promise<string> 
     if (items.length === 0) continue;
     lines.push(`## ${heading}`, "");
     if (intro) lines.push(intro, "");
+    if (items === airport && groupLines.length > 0) {
+      lines.push("Routes grouped by starting city (to and from the airports):", "", ...groupLines, "");
+    }
     if (full) {
       for (const item of items) lines.push(...itemSection(item));
     } else {
@@ -266,7 +278,7 @@ export async function buildLlmsText(variant: "short" | "full"): Promise<string> 
     "- Private ride, never shared with other passengers. The same driver who answers the phone picks you up.",
     `- Child seats on request.${data.bikesLocales ? ` Bike transport: ${canonicalUrl("/przewoz-rowerow", data.bikesLocales)}` : ""}`,
     "- Payment: card in the car (Visa, Mastercard, contactless), BLIK, cash, or online. VAT invoice on request.",
-    `- Service area: ${SERVED_PLACES.join(", ")} and the rest of Małopolska and Silesia; also long-distance transfers from Kraków-Balice airport to ${LONG_DISTANCE_PLACES.join(", ")}.`,
+    `- Service area: ${SERVED_PLACES.join(", ")} and the rest of Małopolska and Silesia; also long-distance transfers both ways between Kraków-Balice or Katowice-Pyrzowice airport and ${LONG_DISTANCE_PLACES.join(", ")}.`,
     "",
   );
 

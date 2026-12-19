@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { apiFetch } from "@/lib/api";
 import type { AppLocale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
+import { getRouteGroups, hasGroupPage } from "@/lib/route-groups";
 import { buildAlternates, translatedLocales } from "@/lib/seo";
 import type { BlogPost, ContentPage, FixedRoute, Tour } from "@/lib/types";
 
@@ -53,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const airportRoutes = routes.filter((route) => route.category === "LOTNISKO");
   const transferRoutes = routes.filter((route) => route.category === "TRANSFER");
+  const groupPages = (await getRouteGroups(routes)).filter(hasGroupPage);
   const latestPost = posts.map((post) => post.updated_at || post.published_at).sort().at(-1);
 
   return [
@@ -65,6 +67,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(contactLocales ? urlsFor("/kontakt", contactLocales) : []),
     ...(termsLocales ? urlsFor("/regulamin", termsLocales) : []),
     ...(bikesLocales ? urlsFor("/przewoz-rowerow", bikesLocales) : []),
+    ...groupPages.flatMap(({ origin }) =>
+      urlsFor(`/transfery-lotniskowe/${origin.slug}`, translatedLocales(origin, ["h1", "body"]), origin.updated_at),
+    ),
     ...airportRoutes.flatMap((route) =>
       urlsFor(`/transfery-lotniskowe/${route.slug}`, translatedLocales(route, ["h1", "body"]), route.updated_at),
     ),
