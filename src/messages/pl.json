@@ -48,7 +48,7 @@
     "price": "Cena",
     "trackDriver": "Śledź kierowcę",
     "trackingTitle": "Twój kierowca w drodze",
-    "vatIncluded": "w tym VAT 23%, netto: {net} zł",
+    "vatIncluded": "w tym VAT 8%, netto: {net} zł",
     "seeVehicle": "Zobacz pojazd: {name}",
     "showArchive": "Pokaż archiwalne kursy ({count})",
     "hideArchive": "Pokaż tylko aktualne kursy",
@@ -85,7 +85,7 @@
     "paidConfirmed": "Zaliczka opłacona — kurs jest ważny.",
     "error": "Nie udało się zapłacić zaliczki. Spróbuj ponownie.",
     "processing": "Weryfikujemy płatność… może to potrwać do 2 minut przy BLIK-u.",
-    "vatNote": "Kwota brutto, zawiera VAT 23% (netto: {net} zł).",
+    "vatNote": "Kwota brutto, zawiera VAT 8% (netto: {net} zł).",
     "securePayments": "Bezpieczne płatności",
     "paymentMethods": "Obsługiwane przez Stripe · karta i BLIK",
     "paymentMethodsCardOnly": "Obsługiwane przez Stripe · karta",
@@ -173,7 +173,7 @@
     "backToIndex": "Wszystkie trasy",
     "otherRoutes": "Inne trasy",
     "bookThisRoute": "Zarezerwuj tę trasę",
-    "vatNote": "Wszystkie ceny zawierają VAT (23%).",
+    "vatNote": "Wszystkie ceny zawierają VAT (8%).",
     "backToGroup": "Wszystkie trasy {group}",
     "returnTrip": "Trasa powrotna",
     "returnTripLead": "Wracasz? Zarezerwuj kurs w drugą stronę",
@@ -194,7 +194,7 @@
     "backToIndex": "Wszystkie wycieczki",
     "otherTours": "Inne wycieczki",
     "bookThisTour": "Zarezerwuj tę wycieczkę",
-    "vatNote": "Wszystkie ceny zawierają VAT (23%)."
+    "vatNote": "Wszystkie ceny zawierają VAT (8%)."
   },
   "Fleet": {
     "heading": "Nasza flota",

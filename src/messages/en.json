@@ -48,7 +48,7 @@
     "price": "Price",
     "trackDriver": "Track driver",
     "trackingTitle": "Your driver is on the way",
-    "vatIncluded": "incl. 23% VAT, net: {net} zł",
+    "vatIncluded": "incl. 8% VAT, net: {net} zł",
     "seeVehicle": "See vehicle: {name}",
     "showArchive": "Show archived rides ({count})",
     "hideArchive": "Show current rides only",
@@ -85,7 +85,7 @@
     "paidConfirmed": "Deposit paid — your booking is confirmed.",
     "error": "Couldn't pay the deposit. Please try again.",
     "processing": "Verifying your payment… this can take up to 2 minutes for BLIK.",
-    "vatNote": "Gross amount, includes 23% VAT (net: {net} zł).",
+    "vatNote": "Gross amount, includes 8% VAT (net: {net} zł).",
     "securePayments": "Secure payments",
     "paymentMethods": "Powered by Stripe · card and BLIK",
     "paymentMethodsCardOnly": "Powered by Stripe · card",
@@ -173,7 +173,7 @@
     "backToIndex": "All routes",
     "otherRoutes": "Other routes",
     "bookThisRoute": "Book this route",
-    "vatNote": "All prices include VAT (23%).",
+    "vatNote": "All prices include VAT (8%).",
     "backToGroup": "All routes {group}",
     "returnTrip": "Return trip",
     "returnTripLead": "Coming back? Book the opposite direction",
@@ -194,7 +194,7 @@
     "backToIndex": "All tours",
     "otherTours": "Other tours",
     "bookThisTour": "Book this tour",
-    "vatNote": "All prices include VAT (23%)."
+    "vatNote": "All prices include VAT (8%)."
   },
   "Fleet": {
     "heading": "Our fleet",

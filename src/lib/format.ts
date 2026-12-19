@@ -15,7 +15,8 @@ export function formatPrice(plnValue: string, eurValue: string | null | undefine
   return `${formatNumber(plnValue)} zł`;
 }
 
-const VAT_RATE = 0.23;
+// Passenger transport in Poland: reduced 8% VAT rate.
+const VAT_RATE = 0.08;
 
 /** All PLN prices in this app are gross (VAT-inclusive) — this derives the
  * net amount for display next to the final price a customer is about to

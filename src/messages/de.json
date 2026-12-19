@@ -48,7 +48,7 @@
     "price": "Preis",
     "trackDriver": "Fahrer verfolgen",
     "trackingTitle": "Ihr Fahrer ist unterwegs",
-    "vatIncluded": "inkl. 23% MwSt., netto: {net} zł",
+    "vatIncluded": "inkl. 8% MwSt., netto: {net} zł",
     "seeVehicle": "Fahrzeug ansehen: {name}",
     "showArchive": "Archivierte Fahrten anzeigen ({count})",
     "hideArchive": "Nur aktuelle Fahrten anzeigen",
@@ -85,7 +85,7 @@
     "paidConfirmed": "Anzahlung bezahlt — Ihre Buchung ist gültig.",
     "error": "Anzahlung konnte nicht bezahlt werden. Bitte erneut versuchen.",
     "processing": "Zahlung wird geprüft… bei BLIK kann dies bis zu 2 Minuten dauern.",
-    "vatNote": "Bruttobetrag, inkl. 23% MwSt. (netto: {net} zł).",
+    "vatNote": "Bruttobetrag, inkl. 8% MwSt. (netto: {net} zł).",
     "securePayments": "Sichere Zahlungen",
     "paymentMethods": "Powered by Stripe · Karte und BLIK",
     "paymentMethodsCardOnly": "Powered by Stripe · Karte",
@@ -173,7 +173,7 @@
     "backToIndex": "Alle Strecken",
     "otherRoutes": "Weitere Strecken",
     "bookThisRoute": "Diese Strecke buchen",
-    "vatNote": "Alle Preise inkl. MwSt. (23%).",
+    "vatNote": "Alle Preise inkl. MwSt. (8%).",
     "backToGroup": "Alle Strecken {group}",
     "returnTrip": "Rückfahrt",
     "returnTripLead": "Zurück? Buchen Sie die Gegenrichtung",
@@ -194,7 +194,7 @@
     "backToIndex": "Alle Ausflüge",
     "otherTours": "Weitere Ausflüge",
     "bookThisTour": "Diesen Ausflug buchen",
-    "vatNote": "Alle Preise inkl. MwSt. (23%)."
+    "vatNote": "Alle Preise inkl. MwSt. (8%)."
   },
   "Fleet": {
     "heading": "Unsere Flotte",
