@@ -568,7 +568,6 @@ export function CatalogBookingForm({
             <label className="text-[11.5px] font-semibold tracking-[0.08em] text-muted uppercase">
               {t("timeLabel")} <span className="text-red-600">*</span>
             </label>
-            <WarsawTimeHint />
             <input
               ref={timeInputRef}
               type="time"
@@ -579,6 +578,7 @@ export function CatalogBookingForm({
                 (touched.time || attemptedSubmit) && !time ? "border-red-500" : time ? "border-green-500" : "border-border"
               }`}
             />
+            <WarsawTimeHint />
           </div>
         </div>
 
