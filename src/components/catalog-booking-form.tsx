@@ -15,11 +15,13 @@ import { reverseGeocode, type AddressSuggestion } from "@/lib/geocode";
 import { absoluteImageUrl } from "@/lib/images";
 import type { RouteEstimate, RoutePoint, VehiclePrice } from "@/lib/types";
 import { useToasts } from "@/lib/use-toasts";
+import { warsawScheduledAt } from "@/lib/warsaw-time";
 
 import { AddressSearchField } from "./address-search-field";
 import { DaysOffNotice, isDayOff, useDaysOff } from "./days-off";
 import { PhoneVerifyStep } from "./phone-verify-step";
 import { ToastStack } from "./toast";
+import { WarsawTimeHint, WarsawTimeNotice } from "./warsaw-time-notice";
 
 const BookingMap = dynamic(() => import("./booking-map").then((m) => m.BookingMap), {
   ssr: false,
@@ -56,6 +58,7 @@ export function CatalogBookingForm({
   const FORM_STORAGE_KEY = `${FORM_STORAGE_PREFIX}:${kind}:${catalogSlug}`;
   const t = useTranslations("CatalogBooking");
   const tDaysOff = useTranslations("DaysOff");
+  const tWarsaw = useTranslations("WarsawTime");
   const daysOff = useDaysOff();
   const locale = useLocale() as AppLocale;
   const { toasts, pushToast, dismissToast } = useToasts();
@@ -226,7 +229,8 @@ export function CatalogBookingForm({
       setEstimate(null);
       return;
     }
-    const scheduledAt = date && time ? new Date(`${date}T${time}:00`).toISOString() : new Date().toISOString();
+    // Polish wall-clock time, no offset — see lib/warsaw-time.ts.
+    const scheduledAt = date && time ? warsawScheduledAt(date, time) : new Date().toISOString();
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -353,7 +357,9 @@ export function CatalogBookingForm({
     });
     setStatus("submitting");
     try {
-      const scheduledAt = new Date(`${date}T${time}:00`).toISOString();
+      // Polish wall-clock time, no offset: the backend reads it as
+      // Europe/Warsaw whatever the browser's zone is (lib/warsaw-time.ts).
+      const scheduledAt = warsawScheduledAt(date, time);
       const res = await fetch("/api/bookings/catalog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -562,6 +568,7 @@ export function CatalogBookingForm({
             <label className="text-[11.5px] font-semibold tracking-[0.08em] text-muted uppercase">
               {t("timeLabel")} <span className="text-red-600">*</span>
             </label>
+            <WarsawTimeHint />
             <input
               ref={timeInputRef}
               type="time"
@@ -574,6 +581,8 @@ export function CatalogBookingForm({
             />
           </div>
         </div>
+
+        <WarsawTimeNotice date={date} time={time} />
 
         {dayOff && <p className="text-[13.5px] font-semibold text-red-600">{tDaysOff("dateError")}</p>}
 
@@ -810,6 +819,16 @@ export function CatalogBookingForm({
             />
           </div>
         </div>
+
+        {date && time && (
+          <p className="text-center text-[13px] text-muted">
+            {tWarsaw("summaryWhen")}:{" "}
+            <span className="font-semibold text-text">
+              {date.split("-").reverse().join(".")}, {time}
+            </span>{" "}
+            ({tWarsaw("polishTime")})
+          </p>
+        )}
 
         <button
           type="button"

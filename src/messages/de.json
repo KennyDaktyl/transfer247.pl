@@ -338,5 +338,12 @@
       "title": "Fahrradtransport Krakau – Van mit Radträger | Transfer247",
       "description": "Fahrradtransport ab Krakau und Flughafen Balice: Van mit Thule-Träger für 4 Räder, Festpreis, 24/7. Radreisen und Transfers in Kleinpolen. Online buchen."
     }
+  },
+  "WarsawTime": {
+    "hint": "Uhrzeit in polnischer Ortszeit (Krakau, MEZ/MESZ)",
+    "noticeNow": "Hinweis: Bitte die Uhrzeit in polnischer Ortszeit angeben. Bei Ihnen ({city}) ist es jetzt {now}, in Polen {warsawNow}.",
+    "noticeConverted": "Hinweis: Bitte die Uhrzeit in polnischer Ortszeit angeben. {warsaw} in Polen = {local} bei Ihnen ({city}).",
+    "summaryWhen": "Abholung",
+    "polishTime": "polnische Zeit"
   }
 }

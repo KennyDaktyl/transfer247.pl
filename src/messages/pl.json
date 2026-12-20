@@ -338,5 +338,12 @@
       "title": "Przewóz rowerów Kraków – bus z bagażnikiem | Transfer247",
       "description": "Przewóz rowerów z Krakowa i lotniska Balice: bus z bagażnikiem Thule na 4 rowery, stała cena, 24/7. Wyjazdy rowerowe i transfery w Małopolsce. Zarezerwuj."
     }
+  },
+  "WarsawTime": {
+    "hint": "Godzina w czasie polskim (Kraków)",
+    "noticeNow": "Uwaga: podajesz godzinę w czasie polskim, u Ciebie ({city}) jest teraz {now}, w Polsce {warsawNow}.",
+    "noticeConverted": "Uwaga: podajesz godzinę w czasie polskim. {warsaw} w Polsce = {local} u Ciebie ({city}).",
+    "summaryWhen": "Termin",
+    "polishTime": "czas polski"
   }
 }

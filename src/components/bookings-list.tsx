@@ -11,6 +11,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { formatDistance, formatPrice, netFromGross } from "@/lib/format";
 import type { Booking, BookingStatus } from "@/lib/types";
 import { useDriverEta } from "@/lib/use-driver-eta";
+import { WARSAW_TZ, dateIn } from "@/lib/warsaw-time";
 
 const BookingRoutePreview = dynamic(
   () => import("./booking-route-preview").then((m) => m.BookingRoutePreview),
@@ -52,12 +53,9 @@ const STATUS_COLOR: Record<BookingStatus, string> = {
 /** Booking reference shown to the customer — not stored anywhere, just a
  * stable, readable label derived from data we already have. */
 function bookingRef(booking: Booking): string {
-  const date = new Date(booking.created_at);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const y = date.getFullYear();
-  const m = pad(date.getMonth() + 1);
-  const d = pad(date.getDate());
-  return `#T247-${y}${m}${d}-${String(booking.id).padStart(4, "0")}`;
+  // Polish date, so the reference is the same in every browser (and on the server render).
+  const ymd = dateIn(new Date(booking.created_at), WARSAW_TZ).replace(/-/g, "");
+  return `#T247-${ymd}-${String(booking.id).padStart(4, "0")}`;
 }
 
 function formatCountdown(ms: number): string {
@@ -210,6 +208,7 @@ function BookingCard({
   tStatus: ReturnType<typeof useTranslations<"BookingStatus">>;
   tPayment: ReturnType<typeof useTranslations<"BookingPayment">>;
 }) {
+  const tWarsaw = useTranslations("WarsawTime");
   const countdown = useCountdown(showUrgency ? booking.payment_deadline : null);
   const showPaymentButtons = booking.status === "POTWIERDZONA" && booking.deposit_amount;
   const showSecureNote = Boolean(showPaymentButtons || (PAID_GATE_STATUSES.includes(booking.status) && booking.remaining_amount));
@@ -256,7 +255,11 @@ function BookingCard({
 
       <div className="mb-3 flex flex-wrap gap-2">
         <span className="border-border bg-bg text-muted flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px]">
-          {new Date(booking.scheduled_at).toLocaleString(locale)}
+          {/* Polish time, as booked — never the browser's zone. */}
+          {new Date(booking.scheduled_at).toLocaleString(locale, {
+            timeZone: WARSAW_TZ, dateStyle: "medium", timeStyle: "short",
+          })}{" "}
+          ({tWarsaw("polishTime")})
         </span>
         {vehicle && (
           <span className="border-border bg-bg text-text flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px]">
@@ -307,7 +310,9 @@ function BookingCard({
       {showUrgency && countdown && (
         <div className="border-primary/35 bg-primary/5 mb-3 flex items-center gap-2 rounded-[10px] border px-3.5 py-2.5 text-[13px] text-text">
           {tPayment("urgencyCountdown", {
-            time: new Date(booking.payment_deadline!).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
+            time: new Date(booking.payment_deadline!).toLocaleTimeString(locale, {
+              timeZone: WARSAW_TZ, hour: "2-digit", minute: "2-digit",
+            }) + ` (${tWarsaw("polishTime")})`,
             countdown,
           })}
         </div>

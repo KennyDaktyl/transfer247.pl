@@ -338,5 +338,12 @@
       "title": "Bike Transport Krakow – Van with Bike Rack | Transfer247",
       "description": "Bike transport from Krakow and Balice airport: van with a Thule rack for 4 bikes, fixed price, 24/7. Cycling trips and transfers in Lesser Poland. Book."
     }
+  },
+  "WarsawTime": {
+    "hint": "Time in Polish local time (Kraków, CET/CEST)",
+    "noticeNow": "Please note: enter the time in Polish local time. It is now {now} your time ({city}) and {warsawNow} in Poland.",
+    "noticeConverted": "Please note: enter the time in Polish local time. {warsaw} in Poland = {local} your time ({city}).",
+    "summaryWhen": "Pick-up",
+    "polishTime": "Polish time"
   }
 }
