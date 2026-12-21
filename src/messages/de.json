@@ -93,7 +93,7 @@
     "payRemainder": "Restbetrag zahlen {amount} {currency}",
     "orPayFull": "oder jetzt komplett bezahlen",
     "remainingAmount": "Restbetrag: {amount} {currency}",
-    "fullyPaid": "Fahrt vollständig bezahlt.",
+    "fullyPaid": "Vollständig bezahlt.",
     "urgencyCountdown": "Zahlen Sie die Anzahlung bis {time} heute — sonst wird die Buchung in {countdown} storniert",
     "cancel": "Buchung stornieren",
     "cancelConfirm": "Diese Fahrt stornieren? Das kann nicht rückgängig gemacht werden.",

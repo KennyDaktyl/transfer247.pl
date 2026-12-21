@@ -360,7 +360,7 @@ function BookingCard({
 
       {PAID_GATE_STATUSES.includes(booking.status) && (
         <div className="mb-3 flex flex-col gap-2">
-          {booking.remainder_paid_at ? (
+          {(booking.payment_state ? booking.payment_state === "PAID_IN_FULL" : booking.remainder_paid_at) ? (
             <p className="text-secondary text-[13px]">{tPayment("fullyPaid")}</p>
           ) : (
             <>

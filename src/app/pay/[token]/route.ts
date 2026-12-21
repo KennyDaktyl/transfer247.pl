@@ -3,7 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { apiBaseUrl, withSiteHeader } from "@/lib/api";
 
 /**
- * Short payment link from the deposit / balance SMS: /pay/<token>.
+ * Short payment link from the deposit / balance SMS: /pay/<token>. The same
+ * address serves payment links the dispatcher makes by hand in the driver app
+ * (no booking behind them) — hence the paid / link_* / processing codes.
  *
  * Asks the backend what the booking owes right now and 302s to the matching
  * Stripe Checkout page. The Checkout URL itself is 400+ characters — useless
@@ -29,6 +31,19 @@ const MESSAGES: Record<Lang, { home: string; messages: Record<string, Message> }
         title: "Link do płatności jest nieaktualny",
         text: "Ta rezerwacja nie oczekuje na płatność (mogła zostać anulowana). Skontaktuj się z nami, jeśli to pomyłka.",
       },
+      paid: { title: "Dziękujemy, płatność została przyjęta", text: "Potwierdzenie wysłaliśmy na Twój adres e-mail." },
+      processing: {
+        title: "Płatność jest przetwarzana",
+        text: "Gdy bank ją potwierdzi, wyślemy Ci e-mail. Nie płać drugi raz.",
+      },
+      link_expired: {
+        title: "Link do płatności wygasł",
+        text: "Skontaktuj się z nami, a wyślemy Ci nowy link.",
+      },
+      link_unavailable: {
+        title: "Link do płatności jest nieaktualny",
+        text: "Ten link został anulowany. Skontaktuj się z nami, jeśli to pomyłka.",
+      },
       error: { title: "Nie udało się utworzyć płatności", text: "Spróbuj ponownie za chwilę." },
     },
   },
@@ -44,6 +59,19 @@ const MESSAGES: Record<Lang, { home: string; messages: Record<string, Message> }
         title: "This payment link is no longer valid",
         text: "This booking is not waiting for a payment (it may have been cancelled). Contact us if this is a mistake.",
       },
+      paid: { title: "Thank you, your payment has been received", text: "We have sent a confirmation to your e-mail address." },
+      processing: {
+        title: "Your payment is being processed",
+        text: "We will e-mail you once your bank confirms it. Please don't pay twice.",
+      },
+      link_expired: {
+        title: "This payment link has expired",
+        text: "Contact us and we will send you a new link.",
+      },
+      link_unavailable: {
+        title: "This payment link is no longer valid",
+        text: "This link has been cancelled. Contact us if this is a mistake.",
+      },
       error: { title: "We couldn't start the payment", text: "Please try again in a moment." },
     },
   },
@@ -58,6 +86,19 @@ const MESSAGES: Record<Lang, { home: string; messages: Record<string, Message> }
       unavailable: {
         title: "Dieser Zahlungslink ist nicht mehr gültig",
         text: "Diese Buchung erwartet keine Zahlung (sie wurde eventuell storniert). Kontaktieren Sie uns, falls das ein Irrtum ist.",
+      },
+      paid: { title: "Vielen Dank, Ihre Zahlung ist eingegangen", text: "Eine Bestätigung haben wir an Ihre E-Mail-Adresse gesendet." },
+      processing: {
+        title: "Ihre Zahlung wird bearbeitet",
+        text: "Sobald Ihre Bank sie bestätigt, erhalten Sie eine E-Mail. Bitte nicht doppelt zahlen.",
+      },
+      link_expired: {
+        title: "Dieser Zahlungslink ist abgelaufen",
+        text: "Kontaktieren Sie uns, wir senden Ihnen einen neuen Link.",
+      },
+      link_unavailable: {
+        title: "Dieser Zahlungslink ist nicht mehr gültig",
+        text: "Dieser Link wurde storniert. Kontaktieren Sie uns, falls das ein Irrtum ist.",
       },
       error: { title: "Die Zahlung konnte nicht gestartet werden", text: "Bitte versuchen Sie es gleich noch einmal." },
     },

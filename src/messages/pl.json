@@ -93,7 +93,7 @@
     "payRemainder": "Dopłać {amount} {currency}",
     "orPayFull": "albo zapłać całość od razu",
     "remainingAmount": "Do dopłaty: {amount} {currency}",
-    "fullyPaid": "Kurs opłacony w całości.",
+    "fullyPaid": "Opłacono w całości.",
     "urgencyCountdown": "Zapłać zaliczkę do {time} dziś — inaczej rezerwacja zostanie anulowana za {countdown}",
     "cancel": "Anuluj rezerwację",
     "cancelConfirm": "Na pewno anulować ten kurs? Tej operacji nie można cofnąć.",

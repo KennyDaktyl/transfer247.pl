@@ -93,7 +93,7 @@
     "payRemainder": "Pay remaining {amount} {currency}",
     "orPayFull": "or pay in full now",
     "remainingAmount": "Remaining: {amount} {currency}",
-    "fullyPaid": "Ride paid in full.",
+    "fullyPaid": "Paid in full.",
     "urgencyCountdown": "Pay the deposit by {time} today — or the booking is cancelled in {countdown}",
     "cancel": "Cancel booking",
     "cancelConfirm": "Cancel this ride? This can't be undone.",

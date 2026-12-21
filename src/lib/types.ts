@@ -296,6 +296,8 @@ export type Booking = {
   deposit_amount_eur: string | null;
   paid_at: string | null;
   remainder_paid_at: string | null;
+  /** UNPAID | DEPOSIT_PAID | PAID_IN_FULL — set by the API (older responses lack it). */
+  payment_state?: "UNPAID" | "DEPOSIT_PAID" | "PAID_IN_FULL";
   remaining_amount: string | null;
   remaining_amount_eur: string | null;
   booked_vehicle_id: number | null;
